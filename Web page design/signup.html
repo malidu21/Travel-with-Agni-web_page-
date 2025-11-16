@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Registration - Travel With Agni</title>
+    <link rel="stylesheet" href="Stylesheet.css">
+    <style>
+        .signup-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('beach.jpg') center/cover no-repeat;
+        }
+
+        .signup-form-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .signup-form-container h2 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .signup-form-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #ff0000;
+            outline: none;
+        }
+
+        .signup-button {
+            background-color: #ff0000;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .signup-button:hover {
+            background-color: #cc0000;
+        }
+
+        .error-message {
+            color: #ff0000;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-form-container">
+            <h2>Complete Your Registration</h2>
+            <form id="completeSignupForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required readonly>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required readonly>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" required 
+                           pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number">
+                    <span class="error-message" id="mobileError">Please enter a valid 10-digit mobile number</span>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required 
+                           minlength="8" placeholder="Minimum 8 characters">
+                    <span class="error-message" id="passwordError">Password must be at least 8 characters long</span>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    <span class="error-message" id="confirmPasswordError">Passwords do not match</span>
+                </div>
+                <button type="submit" class="signup-button">Complete Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const email = urlParams.get('email');
+            const name = urlParams.get('name');
+
+            // Pre-fill the form
+            if (email) document.getElementById('email').value = email;
+            if (name) document.getElementById('name').value = name;
+
+            const form = document.getElementById('completeSignupForm');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirmPassword');
+            const mobile = document.getElementById('mobile');
+
+            // Validation functions
+            function validatePassword() {
+                const passwordError = document.getElementById('passwordError');
+                if (password.value.length < 8) {
+                    passwordError.style.display = 'block';
+                    return false;
+                }
+                passwordError.style.display = 'none';
+                return true;
+            }
+
+            function validateConfirmPassword() {
+                const confirmPasswordError = document.getElementById('confirmPasswordError');
+                if (password.value !== confirmPassword.value) {
+                    confirmPasswordError.style.display = 'block';
+                    return false;
+                }
+                confirmPasswordError.style.display = 'none';
+                return true;
+            }
+
+            function validateMobile() {
+                const mobileError = document.getElementById('mobileError');
+                if (!/^[0-9]{10}$/.test(mobile.value)) {
+                    mobileError.style.display = 'block';
+                    return false;
+                }
+                mobileError.style.display = 'none';
+                return true;
+            }
+
+            // Add validation listeners
+            password.addEventListener('input', validatePassword);
+            confirmPassword.addEventListener('input', validateConfirmPassword);
+            mobile.addEventListener('input', validateMobile);
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                if (!validatePassword() || !validateConfirmPassword() || !validateMobile()) {
+                    return;
+                }
+
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+
+                try {
+                    const response = await fetch('complete_signup.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        alert('Registration completed successfully!');
+                        window.location.href = 'Home.html'; // Redirect to home page
+                    } else {
+                        throw new Error(result.message);
+                    }
+                } catch (error) {
+                    alert('Error completing registration: ' + error.message);
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

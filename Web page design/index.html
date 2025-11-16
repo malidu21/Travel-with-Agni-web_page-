@@ -1,0 +1,201 @@
+I<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel_With_Agni</title>
+  <link rel="stylesheet" href="Stylesheet.css">
+</head>
+<body>
+  <div class="signup-popup" id="signupPopup">
+    <div class="popup-content">
+      <span class="close-popup">&times;</span>
+      <h2>🎉 Get Exclusive Discounts!</h2>
+      <p>Join us today and receive special offers on your dream destinations.</p>
+      <form id="signupForm" class="signup-form">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <button type="submit" class="signup-btn">Sign Up Now</button>
+      </form>
+      <div class="popup-footer">
+        <label>
+          <input type="checkbox" id="dontShowAgain">
+          Don't show this again
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <nav class="navbar">
+      <div class="logo">
+        <img src="Logo.png" alt="Logo">
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="destination.html">Destination</a></li>
+          <li><a href="#">Pages</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="login.html" class="login-btn">Login</a>
+          <div class="contact">
+            <p>📞 011 568 9564</p>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero-section">
+    <div class="image-slider">
+      <div class="slides">
+        <img src="train.jpg" alt="Image 1">
+        <img src="beach.jpg" alt="Image 2">
+        <img src="colombo.jpg" alt="Image 3">
+        <img src="colombo2.jpg" alt="Image 4">
+        <img src="arugambay.jpeg" alt="Image 5">
+        <img src="templeoftooth.jpeg" alt="Image 6">
+        <img src="sigiriya.jpeg" alt="Image 7">
+        <img src="station.jpg" alt="Image 8">
+        <img src="hikkaduw.jpg" alt="Image 9">
+        <img src="elephants.jpg" alt="Image 10">
+        <img src="polonnaruwa.jpg" alt="Image 11">
+        <img src="tea.jpg" alt="Image 12">
+        <img src="mountain.jpg" alt="Image 13">
+        <img src="city.jpg" alt="Image 14">
+      </div>
+    </div>
+
+    <section class="search-bar">
+      <form>
+        <div class="search-input-container">
+          <input type="text" id="destination" placeholder="Where to go?" autocomplete="off"/>
+          <div class="autocomplete-box" id="autocomplete-box"></div>
+        </div>
+        <input type="date" />
+        <select>
+          <option value="Adventure">Adventure</option>
+          <option value="Beach">Beach</option>
+          <option value="Cultural">Cultural</option>
+        </select>
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="popular-destination">
+    <h2>Popular Destinations in Sri Lanka</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-image">
+          <img src="sigiriya.jpeg" alt="Sigiriya Srilanka">
+        </div>
+        <h3>Sigiriya Srilanka</h3>
+        <p>07 Photos</p>
+      </div>
+      <div class="card">
+        <div class="card-image">
+          <img src="templeoftooth.jpeg" alt="Temple of Tooth">
+        </div>
+        <h3>Temple of Tooth</h3>
+        <p>03 Photos</p>
+      </div>
+      <div class="card">
+        <div class="card-image">
+          <img src="arugambay.jpeg" alt="Arugambay Beach">
+        </div>
+        <h3>Arugambay Beach</h3>
+        <p>10 Photos</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="popular-destination">
+    <div class="cards">
+        <div class="card">
+            <div class="card-image">
+                <img src="train.jpg" alt="Nine Arch Bridge">
+            </div>
+            <h3>Nine Arch Bridge</h3>
+            <p>05 Photos</p>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <img src="colombo.jpg" alt="Colombo">
+            </div>
+            <h3>Colombo</h3>
+            <p>09 Photos</p>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <img src="tea.jpg" alt="Hatton">
+            </div>
+            <h3>Hatton</h3>
+            <p>11 Photos</p>
+        </div>
+    </div>
+  </section>
+
+  <section class="popular-destination">
+    <div class="cards">
+        <div class="card">
+            <div class="card-image">
+                <img src="station.jpg" alt="Nanuoya Station">
+            </div>
+            <h3>Nanuoya Station</h3>
+            <p>04 Photos</p>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <img src="hikkaduw.jpg" alt="Hikkaduwa">
+            </div>
+            <h3>Hikkaduwa</h3>
+            <p>10 Photos</p>
+        </div>
+        <div class="card">
+            <div class="card-image">
+                <img src="colombo2.jpg" alt="Lotus Tower">
+            </div>
+            <h3>Lotus Tower</h3>
+            <p>06 Photos</p>
+        </div>
+    </div>
+  </section>
+
+<footer class="footer">
+    <p>&copy; 2024 South Eastern University Sri Lanka. All rights reserved.</p>
+    <p>Contact us: <a href="DevelopersSL@seusl.com">DevelopersSL@seusl.com</a></p>
+</footer>
+
+<div class="login-popup" id="loginPopup">
+    <div class="popup-content">
+        <span class="close-popup" id="closeLoginPopup">&times;</span>
+        <h2>👋 Welcome Back!</h2>
+        <p>Login to access your account</p>
+        <form id="loginForm" class="login-form" method="POST">
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" name="login" class="login-btn">Login</button>
+            <p class="signup-link">Don't have an account? <a href="#" id="showSignupBtn">Sign Up</a></p>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+
+

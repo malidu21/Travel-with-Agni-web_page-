@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Travel With Agni</title>
+    <link rel="stylesheet" href="Stylesheet.css">
+</head>
+<body class="login-page">
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="Logo.png" alt="Logo">
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h2> Welcome Back!</h2>
+            <p>Login to access your account</p>
+            <form id="loginForm" class="login-form" method="POST" action="login.php">
+                <input type="email" name="email" placeholder="Your Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" name="login" class="login-btn">Login</button>
+                <p class="signup-link">Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
